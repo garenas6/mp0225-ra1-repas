@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dramatització de l’ARP · Xarxes locals</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--fg:#14213d;--mut:#55607a;--pan:#fff;--line:#cfd6e3;--acc:#1f4e79;--hot:#b8680a;--hotbg:#fdf0d9;--ok:#1b7f3b;--okbg:#e4f3e8}
+@media (prefers-color-scheme:dark){:root{--bg:#10151f;--fg:#e8ecf4;--mut:#9aa6bd;--pan:#182030;--line:#2c3850;--acc:#7fb2e5;--hot:#f0b35a;--hotbg:#3a2c14;--ok:#7fd49a;--okbg:#17301f}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Verdana,"Segoe UI",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding:1rem 1.25rem 3rem}
+header{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;padding:1rem 0 .5rem}
+h1{font-size:1.5rem;margin:0;line-height:1.25}
+h2{font-size:1.35rem;margin:.25rem 0 .25rem}
+h3{font-size:1.05rem;margin:2rem 0 .5rem}
+.timer{display:flex;align-items:center;gap:.5rem}
+.timer output{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:4.2ch}
+button{font:inherit;cursor:pointer;border:2px solid var(--acc);background:transparent;color:var(--acc);padding:.4rem .9rem;border-radius:.5rem;font-weight:600}
+button.main{background:var(--acc);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1rem}
+nav button[aria-selected=true]{background:var(--acc);color:var(--bg)}
+.ctx{color:var(--mut);margin:0 0 .75rem;max-width:70ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+@media (max-width:820px){.stage{grid-template-columns:1fr}}
+svg{width:100%;height:auto;background:var(--pan);border:1px solid var(--line);border-radius:.6rem}
+svg line{stroke:var(--line);stroke-width:3}
+.node rect{fill:var(--pan);stroke:var(--line);stroke-width:2}
+.node text{fill:var(--fg);font-size:15px;text-anchor:middle}
+.node .ip{fill:var(--mut);font-size:12.5px}
+.node{opacity:.4;transition:opacity .2s}
+.node.on{opacity:1}
+.node.on rect{stroke:var(--hot);stroke-width:4;fill:var(--hotbg)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:.6rem .8rem .6rem 2.6rem;position:relative;border-left:4px solid var(--line);margin-bottom:.4rem;color:var(--mut)}
+.steps li::before{content:counter(s);position:absolute;left:.7rem;font-weight:700}
+.steps li.cur{border-left-color:var(--hot);background:var(--hotbg);color:var(--fg);font-size:1.08rem}
+.ctl{display:flex;gap:.6rem;margin:1rem 0 .25rem;flex-wrap:wrap}
+.hint{font-size:.8rem;color:var(--mut);margin:.25rem 0 0}
+details.q{border:1px solid var(--line);border-radius:.5rem;background:var(--pan);margin-bottom:.5rem}
+details.q summary{cursor:pointer;padding:.7rem 1rem;font-weight:600}
+details.q div{padding:.2rem 1rem .8rem;background:var(--okbg);color:var(--fg);border-top:1px solid var(--line);border-radius:0 0 .5rem .5rem}
+details.q div b{color:var(--ok)}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem;margin-top:.8rem}
+.role{background:var(--pan);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:.5rem;padding:.7rem .9rem;font-size:.85rem}
+.role h4{margin:0 0 .4rem;font-size:1rem}
+.role p{margin:.15rem 0}
+.role .pap{margin-top:.5rem}
+.rolesbox>summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.goals,.how{margin:.2rem 0 0;padding-left:1.3rem;max-width:70ch}
+.goals li,.how li{margin-bottom:.35rem}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin:.4rem 0}
+.plan div{border:1px solid var(--line);border-left:6px solid var(--acc);background:var(--pan);border-radius:.5rem;padding:.7rem .9rem;font-size:.9rem}
+.plan b{display:block;margin-bottom:.2rem;font-size:1rem}
+.note{border-left:6px solid var(--hot);background:var(--hotbg);padding:.7rem 1rem;border-radius:.4rem;max-width:70ch;margin:.5rem 0 1.5rem}
+@media (prefers-reduced-motion:reduce){.node{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Dramatització: l’ARP en directe</h1>
+  <div class="timer" id="timer" role="group" aria-label="Temporitzador" hidden>
+    <button id="back">Veure l’objectiu</button>
+    <output id="clock" aria-live="off">25:00</output>
+    <button id="go">Inicia</button>
+    <button id="rst">Reinicia</button>
+  </div>
+</header>
+<section id="intro">
+  <h2>Abans de començar</h2>
+  <p class="ctx">Treballareu en grups. Cada persona fa d’un equip de la xarxa i el grup viu l’ARP en directe, amb noms i adreces reals.</p>
+  <h3>Objectiu</h3>
+  <p style="max-width:70ch;margin:0">Entendre com un equip descobreix la MAC d’un altre amb ARP, i què veu cada dispositiu durant el procés.</p>
+  <h3>Al final sabreu…</h3>
+  <ul class="goals">
+    <li>Explicar quan cal una petició ARP i quan no.</li>
+    <li>Distingir un broadcast d’un unicast, i dir qui rep cada missatge.</li>
+    <li>Dir per quina IP pregunta un equip quan el destí és a Internet.</li>
+    <li>Explicar què veuria un tercer equip amb un switch i amb un hub.</li>
+  </ul>
+  <h3>Què us trobareu</h3>
+  <div class="plan">
+    <div><b>Escena 1 · Anna escriu a Biel</b>Anna ja té la MAC de Biel. Cal ARP?</div>
+    <div><b>Escena 2 · Anna escriu a Carla</b>No la té. Petició en broadcast, resposta en unicast i qui n’aprèn què.</div>
+    <div><b>Escena 3 · Una web d’Internet</b>El destí és fora de la xarxa. Per quina adreça pregunta Anna?</div>
+    <div><b>Repte · I si fos un hub?</b>El mateix, però amb un hub en lloc d’un switch.</div>
+  </div>
+  <h3>Com funciona</h3>
+  <ol class="how">
+    <li>Repartiu els 8 rols. Les targetes són al final de la pàgina.</li>
+    <li>Qui narra llegeix cada pas i els actors diuen en veu alta què fan.</li>
+    <li>La resta apunta les respostes de les preguntes de l’escena.</li>
+    <li>Quan acaba l’escena, compareu les respostes.</li>
+  </ol>
+  <p class="hint">Temps previst: 25 minuts.</p>
+  <div class="note"><b>Recordeu:</b> ARP relaciona una IP amb una MAC. La MAC només serveix dins la xarxa local; la IP de destí viatja d’extrem a extrem.</div>
+  <button id="start" class="main">Comença la dramatització →</button>
+</section>
+<div id="app" hidden>
+<nav id="tabs" role="tablist" aria-label="Escenes"></nav>
+<section>
+  <h2 id="title"></h2>
+  <p class="ctx" id="ctx"></p>
+  <div class="stage">
+    <div><svg id="net" viewBox="0 0 650 240" role="img" aria-label="Xarxa 192.168.50.0/24 amb cinc equips, un router i un switch"></svg></div>
+    <div>
+      <ol class="steps" id="steps"></ol>
+      <div class="ctl">
+        <button id="prev">← Enrere</button>
+        <button id="next" class="main">Següent pas →</button>
+      </div>
+      <p class="hint">També pots avançar amb les fletxes del teclat.</p>
+    </div>
+  </div>
+  <h3>Preguntes de l’escena</h3>
+  <div id="qs"></div>
+</section>
+<h3>Targetes de rol</h3>
+<details class="rolesbox"><summary>Mostra els 8 rols (IP, MAC i paper)</summary><div class="roles" id="roles"></div></details>
+</div>
+</div>
+<script>
+const NODES=[["anna","Anna","10",20,16],["biel","Biel","11",20,100],["imp","Impressora","12",20,184],["carla","Carla","13",500,16],["dani","Dani","14",500,100],["router","Router","1",500,184]];
+const ALL=["anna","biel","imp","carla","dani","sw"];
+const SCENES=[
+{t:"Escena 1 · Anna escriu a Biel",ctx:"Anna vol enviar un missatge a PC-Biel (192.168.50.11).",sw:"Switch",
+ steps:[["Anna mira la seva taula ARP: la MAC de Biel (AA:BB:CC:33:00:11) hi és.",["anna"]],
+        ["Anna envia les dades directament a Biel, a través del switch. No hi ha petició ARP.",["anna","sw","biel"]]],
+ qs:[["Fa falta una petició ARP? Per què?","No. La MAC de Biel ja és a la taula ARP d’Anna: envia les dades directament, sense broadcast."]]},
+{t:"Escena 2 · Anna escriu a Carla",ctx:"Anna vol enviar un missatge a PC-Carla (192.168.50.13), que no és a la seva taula.",sw:"Switch",
+ steps:[["Anna mira la seva taula ARP: Carla no hi és.",["anna"]],
+        ["Anna diu en veu alta la petició: «Qui té la 192.168.50.13? Digueu-ho a la 192.168.50.10». MAC de destí: FF:FF:FF:FF:FF:FF.",["anna"]],
+        ["El switch repeteix la petició per tots els ports.",ALL],
+        ["Biel, la impressora i Dani la reben i la descarten: no és per a ells.",["biel","imp","dani"]],
+        ["Carla respon només a Anna, dient-li la seva MAC (AA:BB:CC:33:00:13).",["carla","sw","anna"]],
+        ["Carla apunta la MAC d’Anna a la seva taula, i Anna apunta la de Carla.",["anna","carla"]],
+        ["Anna ja pot enviar les dades a Carla.",["anna","sw","carla"]]],
+ qs:[["Quina MAC d’origen i de destí té la petició ARP? És broadcast o unicast?","MAC d’origen: AA:BB:CC:33:00:10 · MAC de destí: FF:FF:FF:FF:FF:FF · <b>Broadcast</b>."],
+     ["I la resposta ARP?","MAC d’origen: AA:BB:CC:33:00:13 · MAC de destí: AA:BB:CC:33:00:10 · <b>Unicast</b>."],
+     ["Què ha après Carla? On ho guarda?","La MAC d’Anna (AA:BB:CC:33:00:10), lligada a la IP 192.168.50.10. La guarda a la seva taula ARP."],
+     ["Quins equips han rebut la petició? Qui l’ha descartada?","Tots (el switch la repeteix per tots els ports). Biel, la impressora i Dani la descarten perquè no és per a ells."],
+     ["Dani ha canviat la seva taula ARP?","No. Ha descartat la petició: no n’ha après res."]]},
+{t:"Escena 3 · Anna escriu a una web d’Internet",ctx:"Anna vol enviar dades a 203.0.113.25, que és fora de la xarxa 192.168.50.0/24. El router (192.168.50.1) és la porta d’enllaç.",sw:"Switch",
+ steps:[["203.0.113.25 és fora de la xarxa local: Anna no pot buscar-ne la MAC. Ha d’enviar el paquet al router.",["anna"]],
+        ["Anna fa una petició ARP en broadcast, però per la IP del router: 192.168.50.1.",ALL.concat("router")],
+        ["El router respon amb la seva MAC: AA:BB:CC:33:00:01.",["router","sw","anna"]],
+        ["Anna envia el paquet: IP de destí 203.0.113.25 i MAC de destí la del router.",["anna","sw","router"]],
+        ["El router el reenvia cap a Internet: la IP de destí es manté, les MAC canvien.",["router"]]],
+ qs:[["Per quina IP fa Anna la petició ARP? Per què?","Per la del router, 192.168.50.1: ARP només funciona dins la LAN i el router és la porta d’enllaç."],
+     ["Quina IP i quina MAC de destí porta el paquet que surt d’Anna?","IP: 203.0.113.25 · MAC: AA:BB:CC:33:00:01 (la del router)."],
+     ["Quan el router el reenviï, què es manté i què canvia?","La IP de destí es manté. Les MAC canvien a cada salt."]]},
+{t:"Escena 4 · Repte: i si fos un hub?",ctx:"Repetim l’escena 2, però ara el switch és un hub: repeteix tot el que rep per tots els ports, també els missatges unicast.",sw:"Hub",
+ steps:[["Anna envia la petició ARP en broadcast («Qui té la 192.168.50.13?»).",["anna"]],
+        ["El hub la repeteix per tots els ports.",ALL],
+        ["Carla respon a Anna en unicast.",["carla","sw","anna"]],
+        ["El hub repeteix també aquesta resposta per tots els ports: Dani, la impressora i Biel la reben.",ALL]],
+ qs:[["Què veuria Dani amb un hub? I amb un switch?","Amb hub, tot: també la resposta ARP (Carla → Anna) i les dades. Amb switch, només el broadcast."]]}
+];
+const ROLES=[
+["PC-Anna (emissora)","#1f4e79",["<b>IP:</b> 192.168.50.10","<b>MAC:</b> AA:BB:CC:33:00:10","<b>Taula ARP inicial:</b>","192.168.50.11 → AA:BB:CC:33:00:11","192.168.50.12 → AA:BB:CC:33:00:12"],"Ets qui vol enviar dades. Abans de cada enviament, mira la teva taula ARP i diu en veu alta què fas."],
+["PC-Biel","#1f4e79",["<b>IP:</b> 192.168.50.11","<b>MAC:</b> AA:BB:CC:33:00:11","<b>Taula ARP inicial:</b> buida"],"Si reps un broadcast que no és per a tu, el descartes i no apuntes res."],
+["Impressora","#1f4e79",["<b>IP:</b> 192.168.50.12","<b>MAC:</b> AA:BB:CC:33:00:12","<b>Taula ARP inicial:</b> buida"],"Si reps un broadcast que no és per a tu, el descartes i no apuntes res."],
+["PC-Carla (destí)","#1f4e79",["<b>IP:</b> 192.168.50.13","<b>MAC:</b> AA:BB:CC:33:00:13","<b>Taula ARP inicial:</b> buida"],"Quan et preguntin per la teva IP, respon només a qui t’ho ha demanat i apunta la seva MAC a la teva taula ARP."],
+["PC-Dani (testimoni)","#1f4e79",["<b>IP:</b> 192.168.50.14","<b>MAC:</b> AA:BB:CC:33:00:14","<b>Taula ARP inicial:</b> buida"],"Reps tots els broadcast. Si no són per a tu, els descartes i no canvies la taula."],
+["Router (porta d’enllaç)","#b8680a",["<b>IP:</b> 192.168.50.1","<b>MAC:</b> AA:BB:CC:33:00:01","Sortida cap a Internet"],"Si algú et pregunta per la teva IP, respon amb la teva MAC. Després, reenvia el paquet cap a Internet."],
+["Switch","#6b7280",["No té IP ni MAC en aquest joc."],"Un broadcast el repeteixes per tots els ports menys per on ha entrat. Un unicast només el portes al seu destinatari."],
+["Narrador/a","#2e7d32",["Llegeix l’escena en veu alta."],"Dona el torn a cada equip i després fa les preguntes de l’escena. Tothom apunta les respostes."]
+];
+const $=id=>document.getElementById(id);
+let sc=0,st=0;
+function drawNet(sw,on){
+  const c=(x,y)=>[x+65,y+27];
+  let s="";
+  NODES.forEach(n=>{const[a,b]=c(n[3],n[4]);s+=`<line x1="${a}" y1="${b}" x2="320" y2="127"/>`});
+  const box=(id,name,sub,x,y)=>`<g class="node${on.includes(id)?" on":""}"><rect x="${x}" y="${y}" width="130" height="54" rx="9"/><text x="${x+65}" y="${y+23}" font-weight="700">${name}</text><text class="ip" x="${x+65}" y="${y+43}">${sub}</text></g>`;
+  NODES.forEach(n=>{s+=box(n[0],n[1],"192.168.50."+n[2],n[3],n[4])});
+  s+=box("sw",sw,sw=="Hub"?"repeteix a tot":"aprèn les MAC",255,100);
+  $("net").innerHTML=s;
+}
+function render(){
+  const S=SCENES[sc];
+  $("title").textContent=S.t;$("ctx").textContent=S.ctx;
+  $("steps").innerHTML=S.steps.slice(0,st+1).map((x,i)=>`<li class="${i==st?"cur":""}">${x[0]}</li>`).join("");
+  drawNet(S.sw,S.steps[st][1]);
+  $("prev").disabled=st==0;
+  $("next").disabled=st==S.steps.length-1;
+  $("next").textContent=st==S.steps.length-1?"Fi de l’escena":"Següent pas →";
+}
+function renderQs(){
+  $("qs").innerHTML=SCENES[sc].qs.map(q=>`<details class="q"><summary>${q[0]}</summary><div>${q[1]}</div></details>`).join("");
+}
+function pick(i){
+  sc=i;st=0;
+  document.querySelectorAll("#tabs button").forEach((b,j)=>b.setAttribute("aria-selected",j==i));
+  render();renderQs();
+}
+$("tabs").innerHTML=SCENES.map((s,i)=>`<button role="tab" aria-selected="false">${i<3?"Escena "+(i+1):"Repte"}</button>`).join("");
+document.querySelectorAll("#tabs button").forEach((b,i)=>b.onclick=()=>pick(i));
+$("next").onclick=()=>{if(st<SCENES[sc].steps.length-1){st++;render()}};
+$("prev").onclick=()=>{if(st>0){st--;render()}};
+document.addEventListener("keydown",e=>{if($("app").hidden)return;if(e.key=="ArrowRight")$("next").click();if(e.key=="ArrowLeft")$("prev").click()});
+$("roles").innerHTML=ROLES.map(r=>`<div class="role" style="--c:${r[1]}"><h4>${r[0]}</h4>${r[2].map(l=>`<p>${l}</p>`).join("")}<p class="pap"><b>El teu paper:</b> ${r[3]}</p></div>`).join("");
+// Temporitzador de 25 minuts
+let left=1500,tm=null;
+const show=()=>{$("clock").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")};
+$("go").onclick=()=>{
+  if(tm){clearInterval(tm);tm=null;$("go").textContent="Reprèn";return}
+  $("go").textContent="Pausa";
+  tm=setInterval(()=>{left--;show();if(left<=0){clearInterval(tm);tm=null;$("go").textContent="Inicia";$("clock").textContent="00:00"}},1000);
+};
+$("rst").onclick=()=>{clearInterval(tm);tm=null;left=1500;show();$("go").textContent="Inicia"};
+$("start").onclick=()=>{$("intro").hidden=true;$("app").hidden=false;$("timer").hidden=false;window.scrollTo(0,0)};
+$("back").onclick=()=>{$("app").hidden=true;$("timer").hidden=true;$("intro").hidden=false;window.scrollTo(0,0)};
+pick(0);
+</script>
+</body>
+</html>
