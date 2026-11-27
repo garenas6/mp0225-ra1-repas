@@ -1,222 +1,354 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ca">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dramatització de l’ARP · Xarxes locals</title>
+<title>Cercle per a la Cris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f6f7f9;--fg:#14213d;--mut:#55607a;--pan:#fff;--line:#cfd6e3;--acc:#1f4e79;--hot:#b8680a;--hotbg:#fdf0d9;--ok:#1b7f3b;--okbg:#e4f3e8}
-@media (prefers-color-scheme:dark){:root{--bg:#10151f;--fg:#e8ecf4;--mut:#9aa6bd;--pan:#182030;--line:#2c3850;--acc:#7fb2e5;--hot:#f0b35a;--hotbg:#3a2c14;--ok:#7fd49a;--okbg:#17301f}}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{font-size:18px}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:Verdana,"Segoe UI",system-ui,sans-serif;line-height:1.55}
-.wrap{max-width:1100px;margin:0 auto;padding:1rem 1.25rem 3rem}
-header{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;padding:1rem 0 .5rem}
-h1{font-size:1.5rem;margin:0;line-height:1.25}
-h2{font-size:1.35rem;margin:.25rem 0 .25rem}
-h3{font-size:1.05rem;margin:2rem 0 .5rem}
-.timer{display:flex;align-items:center;gap:.5rem}
-.timer output{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:4.2ch}
-button{font:inherit;cursor:pointer;border:2px solid var(--acc);background:transparent;color:var(--acc);padding:.4rem .9rem;border-radius:.5rem;font-weight:600}
-button.main{background:var(--acc);color:var(--bg)}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1rem}
-nav button[aria-selected=true]{background:var(--acc);color:var(--bg)}
-.ctx{color:var(--mut);margin:0 0 .75rem;max-width:70ch}
-.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;align-items:start}
-@media (max-width:820px){.stage{grid-template-columns:1fr}}
-svg{width:100%;height:auto;background:var(--pan);border:1px solid var(--line);border-radius:.6rem}
-svg line{stroke:var(--line);stroke-width:3}
-.node rect{fill:var(--pan);stroke:var(--line);stroke-width:2}
-.node text{fill:var(--fg);font-size:15px;text-anchor:middle}
-.node .ip{fill:var(--mut);font-size:12.5px}
-.node{opacity:.4;transition:opacity .2s}
-.node.on{opacity:1}
-.node.on rect{stroke:var(--hot);stroke-width:4;fill:var(--hotbg)}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;padding:.6rem .8rem .6rem 2.6rem;position:relative;border-left:4px solid var(--line);margin-bottom:.4rem;color:var(--mut)}
-.steps li::before{content:counter(s);position:absolute;left:.7rem;font-weight:700}
-.steps li.cur{border-left-color:var(--hot);background:var(--hotbg);color:var(--fg);font-size:1.08rem}
-.ctl{display:flex;gap:.6rem;margin:1rem 0 .25rem;flex-wrap:wrap}
-.hint{font-size:.8rem;color:var(--mut);margin:.25rem 0 0}
-details.q{border:1px solid var(--line);border-radius:.5rem;background:var(--pan);margin-bottom:.5rem}
-details.q summary{cursor:pointer;padding:.7rem 1rem;font-weight:600}
-details.q div{padding:.2rem 1rem .8rem;background:var(--okbg);color:var(--fg);border-top:1px solid var(--line);border-radius:0 0 .5rem .5rem}
-details.q div b{color:var(--ok)}
-.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem;margin-top:.8rem}
-.role{background:var(--pan);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:.5rem;padding:.7rem .9rem;font-size:.85rem}
-.role h4{margin:0 0 .4rem;font-size:1rem}
-.role p{margin:.15rem 0}
-.role .pap{margin-top:.5rem}
-.rolesbox>summary{cursor:pointer;font-weight:700;font-size:1.05rem}
-.goals,.how{margin:.2rem 0 0;padding-left:1.3rem;max-width:70ch}
-.goals li,.how li{margin-bottom:.35rem}
-.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin:.4rem 0}
-.plan div{border:1px solid var(--line);border-left:6px solid var(--acc);background:var(--pan);border-radius:.5rem;padding:.7rem .9rem;font-size:.9rem}
-.plan b{display:block;margin-bottom:.2rem;font-size:1rem}
-.note{border-left:6px solid var(--hot);background:var(--hotbg);padding:.7rem 1rem;border-radius:.4rem;max-width:70ch;margin:.5rem 0 1.5rem}
-@media (prefers-reduced-motion:reduce){.node{transition:none}}
+/* VOICE: tendra i serena, com una invitació escrita a mà entre amigues.
+   IDEA: un ram de gener lligat amb fil: cada ritual és una flor que s'hi afegeix.
+   PICTURE: una branca de mimosa amb eucaliptus, gran, a la banda verda de dalt.
+   COLOUR and TYPE: verd eucaliptus profund dominant, salvia de suport, groc mimosa com a accent; Fraunces per als títols, Nunito Sans per al text.
+   LAYOUT: banda verda amb títol i ram, navegació, rituals per moments en targetes, decisions, tasques i resultats en directe. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf7,#111814);--ink:light-dark(#1d2822,#eef1ea);--soft:light-dark(#5b6b62,#a9b8ae);
+--band:light-dark(#2d4a3f,#18291f);--bandink:#f4f3ea;--sage:light-dark(#dfe8e0,#22342b);--sage2:light-dark(#a9bfae,#5f7d6c);
+--card:light-dark(#ffffff,#18211c);--line:light-dark(#e3e8e2,#2a3a31);--mim:#f2c230;--mimdeep:light-dark(#8a6a00,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,54px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--band);color:var(--bandink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{max-width:34em;color:#dfe6dc;margin:14px 0 0}
+.date{font-size:17px;color:var(--mim);font-weight:700;margin-top:12px}
+.hero svg{width:100%;height:auto;max-height:420px}
+.prog{margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.qui{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.qui label{font-weight:700}
+.qui select{font:16px "Nunito Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--mim);background:#fff;color:#1d2822;min-width:14em}
+.qui select:focus-visible{outline:3px solid var(--mim);outline-offset:2px}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--mim)}.dots i.on{background:var(--mim)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:99px;font-weight:600;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--sage)}
+.status{flex:none;margin-left:auto;align-self:center;font-size:14px;color:var(--soft);padding-left:12px}
+.how{background:var(--sage);border-radius:18px;padding:18px 22px;display:grid;gap:6px;margin:0 0 30px}
+.how b{color:var(--ink)}
+.counter{font-weight:700}.counter.full{color:var(--mimdeep)}
+.group{margin:38px 0 14px;display:flex;align-items:baseline;gap:12px}
+.group span{color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card.fix{background:var(--sage)}
+.card.sel{border-color:var(--mim);box-shadow:0 0 0 2px var(--mim) inset}
+.card h3 small{font:600 14px "Nunito Sans",sans-serif;color:var(--soft);margin-right:6px}
+.card p{margin:0}.meta{font-size:14px;color:var(--soft)}
+details{font-size:15px}summary{cursor:pointer;font-weight:600;color:var(--mimdeep);min-height:32px}
+blockquote{margin:10px 0 0;padding:12px 16px;border-left:3px solid var(--mim);background:var(--sage);border-radius:0 12px 12px 0;font-family:Fraunces,Georgia,serif;font-size:16px}
+blockquote p{margin:0 0 8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+button{font:inherit;cursor:pointer}
+.tg{min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--sage2);background:transparent;color:var(--ink);font-weight:600;font-size:15px}
+.tg[aria-pressed=true]{background:var(--mim);border-color:var(--mim);color:#2a2100}
+.tg.alt[aria-pressed=true]{background:var(--band);border-color:var(--band);color:var(--bandink)}
+.tg:focus-visible,input:focus-visible{outline:3px solid var(--mim);outline-offset:2px}
+.tg:disabled{opacity:.45;cursor:not-allowed}
+.bar{height:8px;border-radius:99px;background:var(--sage);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--sage2);border-radius:99px}.bar i.in{background:var(--mim)}
+.who{font-size:14px;color:var(--soft)}
+.decs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border-radius:14px;justify-content:space-between}
+.sw{display:flex;gap:4px;flex:none}.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+input[type=text]{width:100%;font:16px "Nunito Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--sage2);background:var(--card);color:var(--ink);margin-top:12px;min-height:44px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--soft);font-weight:700}
+td .tg{min-height:40px;padding:6px 14px;white-space:nowrap}
+.res{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+.row b{font-weight:600}.row .n{text-align:right;font-weight:700;white-space:nowrap}
+.sum{background:var(--band);color:var(--bandink);border-radius:18px;padding:18px 22px;margin:18px 0}
+.sum strong{color:var(--mim);font-size:22px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.notes ul{margin:8px 0 0;padding-left:20px}.notes li{margin:4px 0}
+.muted{color:var(--soft)}
+footer{color:var(--soft);font-size:14px;text-align:center;padding-bottom:40px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:260px;order:-1}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}.row{grid-template-columns:1fr 4em}.row .bar{grid-column:1/-1;grid-row:2}.status{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1>Dramatització: l’ARP en directe</h1>
-  <div class="timer" id="timer" role="group" aria-label="Temporitzador" hidden>
-    <button id="back">Veure l’objectiu</button>
-    <output id="clock" aria-live="off">25:00</output>
-    <button id="go">Inicia</button>
-    <button id="rst">Reinicia</button>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Cercle per a la Cris</h1>
+      <div class="date">30 de gener · El Prat de Llobregat</div>
+      <p>Som les vuit amigues que la vam acompanyar en el primer postpart, quan va néixer la Candela. Ara tornem a fer cercle per rebre el segon nadó de la Cris i el Rafa, que encara no sabem si és nen o nena. Ella ens ho ha demanat: una cerimònia íntima, entre nosaltres, sense doula.</p>
+      <p>Aquí hi ha totes les idees. Vota les que t'agradin i apunta't a les que vulguis portar tu.</p>
+      <div class="prog"><div class="dots" id="dots" aria-hidden="true"></div><span id="progtxt">Carregant respostes…</span></div>
+      <div class="qui"><label for="qui">Qui ets?</label><select id="qui"><option value="">Tria el teu nom</option></select><span id="status2" style="color:#dfe6dc;font-size:14px"></span></div>
+    </div>
+    <svg viewBox="0 0 520 420" role="img" aria-label="Branca de mimosa amb fulles d'eucaliptus">
+      <defs>
+        <radialGradient id="pg" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff2a8"/><stop offset=".55" stop-color="#f2c230"/><stop offset="1" stop-color="#c9971a"/></radialGradient>
+        <radialGradient id="lg" cx="30%" cy="25%" r="80%"><stop offset="0" stop-color="#d3e2d5"/><stop offset=".6" stop-color="#9db7a3"/><stop offset="1" stop-color="#6f8e79"/></radialGradient>
+        <g id="pom"><circle r="9" fill="url(#pg)"/><circle r="9" fill="none" stroke="#fff6c4" stroke-opacity=".35" stroke-dasharray="1.5 2.5" stroke-width="3"/></g>
+        <g id="leaf"><circle r="22" fill="url(#lg)"/><path d="M-20 4 Q0 -2 20 4" stroke="#5f7d6c" stroke-width="1.2" fill="none" opacity=".6"/></g>
+      </defs>
+      <ellipse cx="270" cy="400" rx="190" ry="10" fill="#000" opacity=".18"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M120 400 C180 300 230 220 330 110" stroke="#6b5a3e" stroke-width="5"/>
+        <path d="M200 300 C150 250 120 200 100 140" stroke="#6b5a3e" stroke-width="3.5"/>
+        <path d="M250 230 C310 210 370 190 440 180" stroke="#6b5a3e" stroke-width="3.5"/>
+        <path d="M290 160 C270 110 250 80 220 50" stroke="#6b5a3e" stroke-width="3"/>
+        <path d="M160 360 C230 350 300 330 380 290" stroke="#58705f" stroke-width="3"/>
+      </g>
+      <g>
+        <use href="#leaf" x="180" y="372" transform="rotate(-10 180 372)"/><use href="#leaf" x="225" y="352"/><use href="#leaf" x="270" y="338" transform="scale(.9) translate(30 37)"/>
+        <use href="#leaf" x="318" y="318"/><use href="#leaf" x="362" y="298" transform="scale(.85) translate(64 53)"/><use href="#leaf" x="200" y="390" transform="scale(.8) translate(50 98)"/>
+        <use href="#leaf" x="150" y="330" transform="scale(.75) translate(50 110)"/><use href="#leaf" x="250" y="372" transform="scale(.7) translate(107 160)"/>
+      </g>
+      <g>
+        <use href="#pom" x="100" y="140"/><use href="#pom" x="118" y="128"/><use href="#pom" x="92" y="160"/><use href="#pom" x="112" y="176"/><use href="#pom" x="130" y="198"/><use href="#pom" x="146" y="220"/><use href="#pom" x="126" y="152"/><use href="#pom" x="160" y="244"/>
+        <use href="#pom" x="220" y="50"/><use href="#pom" x="236" y="40"/><use href="#pom" x="212" y="68"/><use href="#pom" x="244" y="76"/><use href="#pom" x="258" y="100"/><use href="#pom" x="232" y="94"/><use href="#pom" x="270" y="124"/>
+        <use href="#pom" x="330" y="110"/><use href="#pom" x="346" y="98"/><use href="#pom" x="318" y="126"/><use href="#pom" x="350" y="120"/><use href="#pom" x="304" y="140"/><use href="#pom" x="336" y="136"/>
+        <use href="#pom" x="440" y="180"/><use href="#pom" x="456" y="170"/><use href="#pom" x="424" y="196"/><use href="#pom" x="452" y="194"/><use href="#pom" x="400" y="186"/><use href="#pom" x="380" y="200"/><use href="#pom" x="412" y="168"/><use href="#pom" x="356" y="206"/>
+        <use href="#pom" x="282" y="214"/><use href="#pom" x="300" y="200"/><use href="#pom" x="270" y="236"/><use href="#pom" x="226" y="262"/><use href="#pom" x="208" y="286"/>
+      </g>
+    </svg>
   </div>
 </header>
-<section id="intro">
-  <h2>Abans de començar</h2>
-  <p class="ctx">Treballareu en grups. Cada persona fa d’un equip de la xarxa i el grup viu l’ARP en directe, amb noms i adreces reals.</p>
-  <h3>Objectiu</h3>
-  <p style="max-width:70ch;margin:0">Entendre com un equip descobreix la MAC d’un altre amb ARP, i què veu cada dispositiu durant el procés.</p>
-  <h3>Al final sabreu…</h3>
-  <ul class="goals">
-    <li>Explicar quan cal una petició ARP i quan no.</li>
-    <li>Distingir un broadcast d’un unicast, i dir qui rep cada missatge.</li>
-    <li>Dir per quina IP pregunta un equip quan el destí és a Internet.</li>
-    <li>Explicar què veuria un tercer equip amb un switch i amb un hub.</li>
-  </ul>
-  <h3>Què us trobareu</h3>
-  <div class="plan">
-    <div><b>Escena 1 · Anna escriu a Biel</b>Anna ja té la MAC de Biel. Cal ARP?</div>
-    <div><b>Escena 2 · Anna escriu a Carla</b>No la té. Petició en broadcast, resposta en unicast i qui n’aprèn què.</div>
-    <div><b>Escena 3 · Una web d’Internet</b>El destí és fora de la xarxa. Per quina adreça pregunta Anna?</div>
-    <div><b>Repte · I si fos un hub?</b>El mateix, però amb un hub en lloc d’un switch.</div>
+<nav class="nav"><div class="wrap">
+  <a href="#rituals">Rituals</a><a href="#regals">Regals</a><a href="#decisions">Decisions</a><a href="#tasques">Comissions</a><a href="#resultats">Resultats</a><a href="#notes">Flors i cura</a>
+  <span class="status" id="status" role="status"></span>
+</div></nav>
+<main>
+<section class="band" id="rituals"><div class="wrap">
+  <h2>Els rituals</h2>
+  <div class="how" style="margin-top:18px">
+    <div><b>Com funciona.</b> Primer tria el teu nom a dalt, a «Qui ets?». Els rituals segueixen l'ordre de la cerimònia. L'escrit d'obertura, l'altar, el tancament i el dinar hi seran segur (surten en verd) i no cal votar-los. De la resta, marca fins a 6 rituals amb «M'agrada». Els que en tinguin 5 o més (la meitat del grup) entren a la cerimònia. Es desa sol.</div>
+    <div><b>Cada amiga porta un ritual.</b> Si n'hi ha algun que vols conduir tu, clica «El porto jo»: compraràs o prepararàs el material i el guiaràs aquell moment. Una de nosaltres farà també de conductora.</div>
+    <div>Has triat <span class="counter" id="counter">0 de 6</span>. La cerimònia hauria de durar unes 2 hores com a màxim, sense comptar el dinar.</div>
   </div>
-  <h3>Com funciona</h3>
-  <ol class="how">
-    <li>Repartiu els 8 rols. Les targetes són al final de la pàgina.</li>
-    <li>Qui narra llegeix cada pas i els actors diuen en veu alta què fan.</li>
-    <li>La resta apunta les respostes de les preguntes de l’escena.</li>
-    <li>Quan acaba l’escena, compareu les respostes.</li>
-  </ol>
-  <p class="hint">Temps previst: 25 minuts.</p>
-  <div class="note"><b>Recordeu:</b> ARP relaciona una IP amb una MAC. La MAC només serveix dins la xarxa local; la IP de destí viatja d’extrem a extrem.</div>
-  <button id="start" class="main">Comença la dramatització →</button>
-</section>
-<div id="app" hidden>
-<nav id="tabs" role="tablist" aria-label="Escenes"></nav>
-<section>
-  <h2 id="title"></h2>
-  <p class="ctx" id="ctx"></p>
-  <div class="stage">
-    <div><svg id="net" viewBox="0 0 650 240" role="img" aria-label="Xarxa 192.168.50.0/24 amb cinc equips, un router i un switch"></svg></div>
-    <div>
-      <ol class="steps" id="steps"></ol>
-      <div class="ctl">
-        <button id="prev">← Enrere</button>
-        <button id="next" class="main">Següent pas →</button>
-      </div>
-      <p class="hint">També pots avançar amb les fletxes del teclat.</p>
-    </div>
+  <div id="ritlist"></div>
+</div></section>
+<section class="band" id="regals" style="background:var(--sage)"><div class="wrap">
+  <h2>Regals</h2>
+  <p class="muted" style="margin:10px 0 20px">A part dels rituals, li podem fer algun regal. Digues si en vols fer, quants i quins t'agraden (en pots marcar tants com vulguis).</p>
+  <div class="decs" id="gq"></div>
+  <div class="grid" id="giftlist" style="margin-top:16px"></div>
+</div></section>
+<section class="band" id="decisions"><div class="wrap">
+  <h2>Altres decisions</h2>
+  <p class="muted" style="margin:10px 0 20px">Tria una opció de cada. A finals de gener floreix la mimosa: groga, lluminosa i de temporada.</p>
+  <div class="decs" id="declist"></div>
+</div></section>
+<section class="band" id="tasques" style="background:var(--sage)"><div class="wrap">
+  <h2>Comissions</h2>
+  <p class="muted" style="margin:10px 0 20px">Per no atabalar el grup, ens repartim en quatre comissions. Cada comissió s'encarrega de les seves tasques i decideix pel seu compte. Som vuit: l'ideal és dues persones per comissió. Apunta't a la que vulguis.</p>
+  <div class="decs" id="tasklist"></div>
+  <p class="muted" style="margin-top:14px">Les despeses: cadascuna compra el material de la seva part i l'apunta al Tricount del grup.</p>
+</div></section>
+<section class="band" id="resultats"><div class="wrap">
+  <h2>Resultats en directe</h2>
+  <div class="sum" id="sum">Encara no hi ha vots.</div>
+  <div class="res" id="reslist"></div>
+  <div class="decs" id="decres" style="margin-top:28px"></div>
+  <h3 style="font-size:24px;margin-top:36px">Regals</h3>
+  <div class="sum" id="giftsum">Encara no hi ha respostes sobre els regals.</div>
+  <div class="res" id="giftres"></div>
+</div></section>
+<section class="band" id="notes"><div class="wrap">
+  <h2>Flors, ambient i cura</h2>
+  <div class="notes" style="margin-top:20px">
+    <div class="card"><h3>Flors de gener</h3><p>Mimosa, anemones, ranuncles, tulipes, frèsies i branques d'eucaliptus, olivera o romaní. Si l'hivern és suau, potser ja hi haurà algun ametller florit.</p></div>
+    <div class="card"><h3>Ambient</h3><ul><li>Coixins i mantes al terra, i per a la Cris una butaca o un puf còmode.</li><li>Llum suau, calefacció posada i una manta per als peus.</li><li>Vestimenta: amb els colors de la paleta triada, o totes de blanc i ella amb la faldilla de color.</li></ul></div>
+    <div class="card"><h3>Cura per a l'embaràs</h3><ul><li>Fum (encens, palo santo), poc i amb la finestra oberta.</li><li>Massatge amb oli neutre, sense olis essencials; mai sàlvia esclarea.</li><li>TENS i aromes del kit, que els revisi la seva llevadora.</li><li>Henna només natural, mai negra.</li><li>Aigua i alguna cosa per picar des del principi.</li></ul><p class="meta">No som professionals: qualsevol dubte, a la llevadora.</p></div>
   </div>
-  <h3>Preguntes de l’escena</h3>
-  <div id="qs"></div>
-</section>
-<h3>Targetes de rol</h3>
-<details class="rolesbox"><summary>Mostra els 8 rols (IP, MAC i paper)</summary><div class="roles" id="roles"></div></details>
-</div>
-</div>
+</div></section>
+</main>
+<footer>Fet amb amor per a la Cris, el Rafa, la Candela i el nadó.</footer>
 <script>
-const NODES=[["anna","Anna","10",20,16],["biel","Biel","11",20,100],["imp","Impressora","12",20,184],["carla","Carla","13",500,16],["dani","Dani","14",500,100],["router","Router","1",500,184]];
-const ALL=["anna","biel","imp","carla","dani","sw"];
-const SCENES=[
-{t:"Escena 1 · Anna escriu a Biel",ctx:"Anna vol enviar un missatge a PC-Biel (192.168.50.11).",sw:"Switch",
- steps:[["Anna mira la seva taula ARP: la MAC de Biel (AA:BB:CC:33:00:11) hi és.",["anna"]],
-        ["Anna envia les dades directament a Biel, a través del switch. No hi ha petició ARP.",["anna","sw","biel"]]],
- qs:[["Fa falta una petició ARP? Per què?","No. La MAC de Biel ja és a la taula ARP d’Anna: envia les dades directament, sense broadcast."]]},
-{t:"Escena 2 · Anna escriu a Carla",ctx:"Anna vol enviar un missatge a PC-Carla (192.168.50.13), que no és a la seva taula.",sw:"Switch",
- steps:[["Anna mira la seva taula ARP: Carla no hi és.",["anna"]],
-        ["Anna diu en veu alta la petició: «Qui té la 192.168.50.13? Digueu-ho a la 192.168.50.10». MAC de destí: FF:FF:FF:FF:FF:FF.",["anna"]],
-        ["El switch repeteix la petició per tots els ports.",ALL],
-        ["Biel, la impressora i Dani la reben i la descarten: no és per a ells.",["biel","imp","dani"]],
-        ["Carla respon només a Anna, dient-li la seva MAC (AA:BB:CC:33:00:13).",["carla","sw","anna"]],
-        ["Carla apunta la MAC d’Anna a la seva taula, i Anna apunta la de Carla.",["anna","carla"]],
-        ["Anna ja pot enviar les dades a Carla.",["anna","sw","carla"]]],
- qs:[["Quina MAC d’origen i de destí té la petició ARP? És broadcast o unicast?","MAC d’origen: AA:BB:CC:33:00:10 · MAC de destí: FF:FF:FF:FF:FF:FF · <b>Broadcast</b>."],
-     ["I la resposta ARP?","MAC d’origen: AA:BB:CC:33:00:13 · MAC de destí: AA:BB:CC:33:00:10 · <b>Unicast</b>."],
-     ["Què ha après Carla? On ho guarda?","La MAC d’Anna (AA:BB:CC:33:00:10), lligada a la IP 192.168.50.10. La guarda a la seva taula ARP."],
-     ["Quins equips han rebut la petició? Qui l’ha descartada?","Tots (el switch la repeteix per tots els ports). Biel, la impressora i Dani la descarten perquè no és per a ells."],
-     ["Dani ha canviat la seva taula ARP?","No. Ha descartat la petició: no n’ha après res."]]},
-{t:"Escena 3 · Anna escriu a una web d’Internet",ctx:"Anna vol enviar dades a 203.0.113.25, que és fora de la xarxa 192.168.50.0/24. El router (192.168.50.1) és la porta d’enllaç.",sw:"Switch",
- steps:[["203.0.113.25 és fora de la xarxa local: Anna no pot buscar-ne la MAC. Ha d’enviar el paquet al router.",["anna"]],
-        ["Anna fa una petició ARP en broadcast, però per la IP del router: 192.168.50.1.",ALL.concat("router")],
-        ["El router respon amb la seva MAC: AA:BB:CC:33:00:01.",["router","sw","anna"]],
-        ["Anna envia el paquet: IP de destí 203.0.113.25 i MAC de destí la del router.",["anna","sw","router"]],
-        ["El router el reenvia cap a Internet: la IP de destí es manté, les MAC canvien.",["router"]]],
- qs:[["Per quina IP fa Anna la petició ARP? Per què?","Per la del router, 192.168.50.1: ARP només funciona dins la LAN i el router és la porta d’enllaç."],
-     ["Quina IP i quina MAC de destí porta el paquet que surt d’Anna?","IP: 203.0.113.25 · MAC: AA:BB:CC:33:00:01 (la del router)."],
-     ["Quan el router el reenviï, què es manté i què canvia?","La IP de destí es manté. Les MAC canvien a cada salt."]]},
-{t:"Escena 4 · Repte: i si fos un hub?",ctx:"Repetim l’escena 2, però ara el switch és un hub: repeteix tot el que rep per tots els ports, també els missatges unicast.",sw:"Hub",
- steps:[["Anna envia la petició ARP en broadcast («Qui té la 192.168.50.13?»).",["anna"]],
-        ["El hub la repeteix per tots els ports.",ALL],
-        ["Carla respon a Anna en unicast.",["carla","sw","anna"]],
-        ["El hub repeteix també aquesta resposta per tots els ports: Dani, la impressora i Biel la reben.",ALL]],
- qs:[["Què veuria Dani amb un hub? I amb un switch?","Amb hub, tot: també la resposta ARP (Carla → Anna) i les dades. Amb switch, només el broadcast."]]}
+{
+const R=[
+{fix:true,g:0,n:"Escrit d'obertura",d:"Una de nosaltres llegeix un text curt per marcar que la cerimònia comença. Si surten la coronació o el detall al cabell, es fan just després.",m:"el text",t:3,open:true},
+{fix:true,g:0,n:"Altar dels quatre elements",d:"Un petit altar al centre amb teles i els quatre elements: terra (flors, pedres), aigua (bol amb pètals), aire (encens) i foc (espelmes). S'encén l'encens per obrir l'espai.",m:"teles, flors, pedres, bol, encens, espelmes",t:5},
+{g:0,n:"Coronació amb flors",d:"Li posem una corona de flors i diem una frase: «Et coronem com a mare de dos». Es fa a l'obertura, just després de l'escrit. Pot ser de floristeria o feta entre totes, i cadascuna hi afegeix una flor.",m:"corona o base i flors soltes",t:5},
+{g:0,n:"Detall al cabell",d:"La pentinem una mica i li fem una petita trena lateral amb una flor o un fil. Simbolitza deixar-se cuidar. També es fa a l'obertura: si surt amb la corona, es fan tots dos.",m:"pinta, flor petita o fil",t:5},
+{g:1,n:"Espelmes de la família",d:"Comprem espelmes i materials per decorar-les. Ella escull quina espelma representa cada membre de la seva família i per què, i així porta a la sala la presència de tota la família, cadascú amb la seva llum. Ella decideix com les vol decorar, i entre totes ho podem fer; si quan arribi el moment ho vol fer d'una altra manera, també es pot canviar. Se les emporta a casa.",sug:"També podem preparar una espelma petita per a cadascuna de nosaltres, per encendre-la quan el Rafa avisi que ha començat el part.",m:"espelmes, silicona, materials de decoració",t:10},
+{g:1,n:"Penjoll-amulet a vuit mans",d:"Cada amiga porta un compte o una pedreta i la posa al cordó mentre li diu un desig per al part. És el seu amulet per als últims dies i el dia del part.",m:"cordó o cadena, 8 comptes",t:10},
+{g:1,n:"Fil vermell del llinatge",d:"El fil vermell crida les ancestres: és el llinatge femení, la cadena de vida i saviesa que passa de mare a filla, i de filla a mare, fins arribar a ella i al nou nadó. És vermell perquè és la regla.",m:"cabdell de fil vermell, tisores",t:20,x:"fil"},
+{g:2,n:"Cartes",d:"Una capsa amb cartes de les amigues i de la família (el Rafa, els seus pares, germans), i un dibuix o missatge de la Candela. Cal demanar-les abans del 9 de gener.",m:"capsa o sobre, cartes",t:15},
+{g:2,n:"Ronda de la «veritat sense filtre»",d:"Com que totes som mares, cadascuna li diu una frase honesta i tranquil·litzadora sobre el postpart, el que vam aprendre o el que admirem d'ella com a mare.",m:"res",t:15},
+{g:2,n:"Banderola de desigs",d:"Cada amiga escriu un desig en un triangle de roba o cartolina i fem una garlanda per penjar a l'habitació del part o del nadó.",m:"triangles, retoladors, cordó",t:10},
+{g:3,n:"Bany de peus i massatge",d:"Bany de peus amb aigua tèbia, sals i pètals, i massatge suau de mans i peus amb oli neutre i música relaxant.",m:"palangana, tovallola, sals, oli d'ametlles",t:20},
+{g:4,n:"Pintura a la panxa",d:"Li pintem la panxa amb henna natural o pintura corporal a base d'aigua: un mandala, flors o branques.",m:"henna natural o pintura, pinzells",t:30},
+{g:4,n:"Sessió de fotos de panxa",d:"No té cap foto de panxa d'aquest embaràs. Amb llum natural, flors i la faldilla, fotos soles i de grup. Al gener es fa fosc cap a les sis.",m:"càmera o mòbil, faldilla",t:30},
+{fix:true,g:5,n:"Tancament",d:"Una ronda d'una sola paraula, una abraçada col·lectiva amb ella al centre o apagar l'altar amb una frase.",m:"res",t:5},
+{fix:true,g:5,n:"Dinar o pica-pica",d:"Un àpat tranquil on la Cris no hagi de fer res. Com el fem es vota a «Altres decisions».",m:"menjar, begudes també sense alcohol",t:null}
 ];
-const ROLES=[
-["PC-Anna (emissora)","#1f4e79",["<b>IP:</b> 192.168.50.10","<b>MAC:</b> AA:BB:CC:33:00:10","<b>Taula ARP inicial:</b>","192.168.50.11 → AA:BB:CC:33:00:11","192.168.50.12 → AA:BB:CC:33:00:12"],"Ets qui vol enviar dades. Abans de cada enviament, mira la teva taula ARP i diu en veu alta què fas."],
-["PC-Biel","#1f4e79",["<b>IP:</b> 192.168.50.11","<b>MAC:</b> AA:BB:CC:33:00:11","<b>Taula ARP inicial:</b> buida"],"Si reps un broadcast que no és per a tu, el descartes i no apuntes res."],
-["Impressora","#1f4e79",["<b>IP:</b> 192.168.50.12","<b>MAC:</b> AA:BB:CC:33:00:12","<b>Taula ARP inicial:</b> buida"],"Si reps un broadcast que no és per a tu, el descartes i no apuntes res."],
-["PC-Carla (destí)","#1f4e79",["<b>IP:</b> 192.168.50.13","<b>MAC:</b> AA:BB:CC:33:00:13","<b>Taula ARP inicial:</b> buida"],"Quan et preguntin per la teva IP, respon només a qui t’ho ha demanat i apunta la seva MAC a la teva taula ARP."],
-["PC-Dani (testimoni)","#1f4e79",["<b>IP:</b> 192.168.50.14","<b>MAC:</b> AA:BB:CC:33:00:14","<b>Taula ARP inicial:</b> buida"],"Reps tots els broadcast. Si no són per a tu, els descartes i no canvies la taula."],
-["Router (porta d’enllaç)","#b8680a",["<b>IP:</b> 192.168.50.1","<b>MAC:</b> AA:BB:CC:33:00:01","Sortida cap a Internet"],"Si algú et pregunta per la teva IP, respon amb la teva MAC. Després, reenvia el paquet cap a Internet."],
-["Switch","#6b7280",["No té IP ni MAC en aquest joc."],"Un broadcast el repeteixes per tots els ports menys per on ha entrat. Un unicast només el portes al seu destinatari."],
-["Narrador/a","#2e7d32",["Llegeix l’escena en veu alta."],"Dona el torn a cada equip i després fa les preguntes de l’escena. Tothom apunta les respostes."]
+{let vi=0,fi=0;for(const x of R){if(x.fix){x.id="f"+(++fi);x.num=null}else{x.id="r"+(++vi);x.num=vi}}}
+const G=[["Obrir l'espai","per començar"],["La xarxa","la família i les dones que la sostenen"],["Paraules","el que li volem dir"],["Cura del cos","que descansi"],["Record","la panxa d'aquest embaràs"],["Tancar el cercle","per acabar"]];
+const GIFTS=[
+{id:"g1",n:"Regal per a la Candela",d:"Un detall perquè la Candela també tingui el seu lloc: un llibre sobre ser germana gran, una nina amb un nadó o una capsa de coses per fer mentre la mama alleta."},
+{id:"g2",n:"Kit per al part",d:"Oli de massatge per a les contraccions, oli per al massatge perineal, un TENS, mitjons càlids, bàlsam de llavis i coses per al postpart. El TENS i les aromes, que els revisi la llevadora."},
+{id:"g3",n:"Pot del respir",d:"Un pot de vidre amb paperets d'idees de descans per als dies esgotadors: «dutxa llarga amb la porta tancada», «truca'm i et porto un cafè»."},
+{id:"g4",n:"Playlist per al part",d:"Una llista compartida on cada amiga afegeix 2 o 3 cançons per al dia del part, amb un QR imprès en una targeta per obrir-la."},
+{id:"g5",n:"Calendari de menjars",d:"Regal de temps: ens comprometem a portar un àpat o un tàper les primeres setmanes, 2 o 3 dies per setmana durant un mes."},
+{id:"g6",n:"Vals de cangur per a la Candela",d:"Regal de temps: vals del tipus «Una tarda al parc amb la Candela». La Cris descansa i la Candela té els seus moments especials."}
 ];
-const $=id=>document.getElementById(id);
-let sc=0,st=0;
-function drawNet(sw,on){
-  const c=(x,y)=>[x+65,y+27];
-  let s="";
-  NODES.forEach(n=>{const[a,b]=c(n[3],n[4]);s+=`<line x1="${a}" y1="${b}" x2="320" y2="127"/>`});
-  const box=(id,name,sub,x,y)=>`<g class="node${on.includes(id)?" on":""}"><rect x="${x}" y="${y}" width="130" height="54" rx="9"/><text x="${x+65}" y="${y+23}" font-weight="700">${name}</text><text class="ip" x="${x+65}" y="${y+43}">${sub}</text></g>`;
-  NODES.forEach(n=>{s+=box(n[0],n[1],"192.168.50."+n[2],n[3],n[4])});
-  s+=box("sw",sw,sw=="Hub"?"repeteix a tot":"aprèn les MAC",255,100);
-  $("net").innerHTML=s;
+const GQ=[{k:"regal",n:"Li fem algun regal?",o:[["si","Sí"],["no","No"]]},{k:"quants",n:"Quants regals?",o:[["1","1"],["2","2"],["3","3"],["mes","Més de 3"]]}];
+const T=[
+{n:"Espai i ambient",d:["Decidir el lloc i l'hora, i confirmar-ho amb la Cris","Flors per a l'altar i la decoració","Teles, coixins, mantes, butaca, espelmes","Arribar abans per muntar i quedar-se a recollir"]},
+{n:"Cerimònia",d:["Fer de conductora: ordre dels rituals, obrir i tancar","Música suau per a la cerimònia i altaveu","Fotos de tota la cerimònia","Triar i aconseguir la faldilla per a la Cris"]},
+{n:"Família",d:["Coordinar-se amb el Rafa","Recollir les cartes de la família abans del 9 de gener","Missatge o dibuix de la Candela","Que el Rafa avisi el grup el dia del part"]},
+{n:"Menjar i comptes",d:["Aigua i picar durant la cerimònia","El dinar o pica-pica de després","Material bàsic: llumins, tisores, bolígrafs, mocadors","Obrir el Tricount i recordar-ho a totes"]}
+].map((x,i)=>({...x,id:"c"+(i+1)}));
+const IDEAL=2;
+const NOMS=["Anna","Fabi","Jess","Gloria","Joana","Judit","Laura","Melania"];
+const D=[
+{k:"paleta",n:"Paleta de colors",o:[["llum","Llum d'hivern",["#f2c230","#ffffff","#a9bfae"]],["terra","Terra càlida",["#c96f4a","#d9a441","#f1e6d2"]],["rosa","Rosa empolsat",["#e8c4c4","#b9a0c9","#f6efe8"]]]},
+{k:"hora",n:"Matí o tarda",o:[["mati","Matí i després dinar"],["tarda","Tarda i després berenar o sopar"]]},
+{k:"menjar",n:"El menjar",o:[["pica","Pica-pica al mateix lloc"],["dinar","Dinar al mateix lloc"],["rest","Restaurant al Prat"]]}
+];
+let N=8;const MAX=6,PASS=5;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let me={r:[],porto:[],t:[],g:[],paleta:"",hora:"",menjar:"",lloc:"",regal:"",quants:""};
+/* Enganxa aquí l'URL de l'aplicació web de Google Apps Script (acaba en /exec) */
+const API_URL="https://script.google.com/macros/s/AKfycbxWkwlM_EcnQonBXkov0ZQXTmmoIn8OVJ5m0aHir-KV29V66QXyGtGmgz0PMm5cGO6gSg/exec";
+let all=new Map(),uid=null,amigues=NOMS.slice(),canWrite=false,ready=false;
+const arr=v=>Array.isArray(v)?v.filter(x=>typeof x==="string"):[];
+const norm=v=>({r:arr(v.r).slice(0,MAX),porto:arr(v.porto),t:arr(v.t),g:arr(v.g),regal:String(v.regal||""),quants:String(v.quants||""),paleta:String(v.paleta||""),hora:String(v.hora||""),menjar:String(v.menjar||""),lloc:String(v.lloc||"").slice(0,120)});
+function people(){const l=[];for(const [id,v] of all)if(id!==uid)l.push([id,norm(v)]);if(uid&&ready)l.push([uid,me]);return l}
+const nm=id=>id===uid?"tu":id;
+const by=(f,val)=>people().filter(([,v])=>f in v&&(Array.isArray(v[f])?v[f].includes(val):v[f]===val));
+const list=ids=>ids.map(([id])=>esc(nm(id))).join(", ");
+function setStatus(s){$("#status").textContent=s;$("#status2").textContent=s}
+function card(r){
+  const v=by("r",r.id).length,p=by("porto",r.id),sel=me.r.includes(r.id),mine=me.porto.includes(r.id);
+  const lock=!canWrite||(!sel&&me.r.length>=MAX);
+  let h=`<article class="card${sel?" sel":""}${r.fix?" fix":""}"><h3>${r.num?`<small>${r.num}</small>`:""}${esc(r.n)}</h3><p>${esc(r.d)}</p>`;
+  if(r.open)h+=`<details><summary>Llegeix un esborrany del text</summary><blockquote><p>Cris, avui no has de fer res. Ni preparar, ni servir, ni estar pendent de ningú. Avui et cuidem nosaltres.</p><p>Fa uns anys vam fer cercle al teu voltant quan va arribar la Candela. Vam aprendre juntes que ser mare és preciós i és cansat, i que no s'hauria de fer mai sola.</p><p class="meta" style="font-family:'Nunito Sans',sans-serif"><b>Aquí va la part sobre la Cris.</b></p><p>Ara la teva família es fa més gran. El Rafa, la Candela i tu esteu a punt de fer lloc a algú que encara no coneixem, i que ja estimem.</p><p>Aquest espai és per honrar el camí que ja has fet, per donar-te força per al que ve i per recordar-te que no estàs sola. Som vuit, som mares, i hi som.</p><p>Benvinguda al teu cercle.</p></blockquote><p style="margin:12px 0 4px"><b>Per escriure la part sobre la Cris</b>, algunes idees per inspirar-te:</p><ul style="margin:0;padding-left:20px"><li>Com és com a dona</li><li>Com és com a mare de la Candela</li><li>Com és com a amiga</li><li>Com és com a parella del Rafa</li><li>Com t'imagines que serà com a mare de dos</li><li>Quina és la seva llum, la seva essència</li><li>Què aporta allà on és, a les persones que té a prop</li><li>Un record amb ella que t'emocioni</li></ul></details>`;
+  h+=`<div class="meta">${esc(r.m)} · ${r.t===null?"durada oberta":r.t+" min"}</div>`;
+  if(r.sug)h+=`<p class="meta"><i>Suggeriment:</i> ${esc(r.sug)}</p>`;
+  if(r.x==="fil")h+=`<details><summary>Com es fa</summary><ol style="margin:8px 0 0;padding-left:20px"><li><b>La ronda del llinatge.</b> Una amiga agafa el cabdell, col·loca l'extrem del fil al seu canell (o al de la Cris, o al centre de la rotllana) i comença a recitar el seu llinatge.</li><li><b>Una volta per cada persona.</b> Cada vegada que anomena algú, fa una volta completa amb el fil. Primer els fills i filles que ha gestat, i després la seva línia de dones, enrere fins on sàpiga, sense pressa. Cadascuna anomena qui vulgui.</li><li><b>Passar el cabdell.</b> Quan acaba, el passa a la companya del costat sense tallar el fil, i així quedem totes connectades a la mateixa xarxa.</li><li><b>La mare tanca el cercle.</b> Quan totes vuit hem fet les nostres voltes, la Cris fa les del seu llinatge i acaba sumant-hi la Candela i el nou nadó, tancant el cercle entre passat, present i futur.</li><li><b>Compartir el fil.</b> Tallem un tros per a cadascuna i el portem lligat al canell fins que neixi el nadó. Llavors el tallem i el cremem.</li></ol><p style="margin:10px 0 0"><b>Exemple:</b></p><blockquote><p>Jo soc [nom] (volta). He gestat [fill o filla] (volta) i [fill o filla] (volta). A mi m'ha gestat [mare] (volta), que l'ha gestada [àvia] (volta), que l'ha gestada [besàvia] (volta)… fins on sapiguem, i totes les dones que van venir abans. Avui porto la seva força per acompanyar-te en la gestació, el part i el postpart.</p></blockquote><p class="meta" style="margin-top:8px"><b>Nota de cura:</b> si alguna no coneix els noms de les seves àvies o prefereix no anomenar algú en concret, pot fer les voltes dient «de les dones de la meva sang» o «de les meves ancestres», i té exactament el mateix valor.</p></details>`;
+  if(r.fix)h+=`<div class="who"><b>Hi serà segur</b> · ${p.length?"el porta: "+list(p):"encara no el porta ningú"}</div>`;
+  else h+=`<div class="bar" title="${v} vots"><i class="${v>=PASS?"in":""}" style="width:${v/N*100}%"></i></div>
+    <div class="who">${v} ${v===1?"vot":"vots"}${v>=PASS?" · entra":""}${p.length?" · el porta: "+list(p):""}</div>`;
+  h+=`<div class="btns">${r.fix?"":`<button class="tg" data-a="r" data-id="${r.id}" aria-pressed="${sel}" ${lock?"disabled":""}>M'agrada</button>`}<button class="tg alt" data-a="porto" data-id="${r.id}" aria-pressed="${mine}" ${canWrite?"":"disabled"}>El porto jo</button></div></article>`;
+  return h;
 }
-function render(){
-  const S=SCENES[sc];
-  $("title").textContent=S.t;$("ctx").textContent=S.ctx;
-  $("steps").innerHTML=S.steps.slice(0,st+1).map((x,i)=>`<li class="${i==st?"cur":""}">${x[0]}</li>`).join("");
-  drawNet(S.sw,S.steps[st][1]);
-  $("prev").disabled=st==0;
-  $("next").disabled=st==S.steps.length-1;
-  $("next").textContent=st==S.steps.length-1?"Fi de l’escena":"Següent pas →";
+function renderRituals(){
+  let h="";
+  G.forEach((g,gi)=>{
+    const rs=R.filter(x=>x.g===gi);if(!rs.length)return;
+    h+=`<div class="group"><h3 style="font-size:24px">${esc(g[0])}</h3><span>${esc(g[1])}</span></div><div class="grid">${rs.map(card).join("")}</div>`;
+  });
+  $("#ritlist").innerHTML=h;
+  const c=$("#counter");c.textContent=me.r.length+" de "+MAX;c.classList.toggle("full",me.r.length>=MAX);
 }
-function renderQs(){
-  $("qs").innerHTML=SCENES[sc].qs.map(q=>`<details class="q"><summary>${q[0]}</summary><div>${q[1]}</div></details>`).join("");
+function renderDecs(){
+  $("#declist").innerHTML=D.map(d=>`<div class="card"><h3>${esc(d.n)}</h3><div class="opts">${d.o.map(o=>{const on=me[d.k]===o[0],c=by(d.k,o[0]).length;return `<button class="tg opt" data-a="dec" data-k="${d.k}" data-v="${o[0]}" aria-pressed="${on}" ${canWrite?"":"disabled"}><span style="display:flex;gap:10px;align-items:center">${o[2]?`<span class="sw">${o[2].map(x=>`<i style="background:${x}"></i>`).join("")}</span>`:""}${esc(o[1])}</span><span>${c}</span></button>`}).join("")}</div></div>`).join("")+
+  `<div class="card"><h3>On ho fem?</h3><p class="muted" style="font-size:15px">Casa d'alguna de nosaltres, un espai exterior… escriu la teva proposta.</p><input type="text" id="lloc" maxlength="120" placeholder="La meva proposta" value="${esc(me.lloc)}" ${canWrite?"":"disabled"}><div class="who" id="llocs" style="margin-top:10px"></div></div>`;
+  renderLlocs();
 }
-function pick(i){
-  sc=i;st=0;
-  document.querySelectorAll("#tabs button").forEach((b,j)=>b.setAttribute("aria-selected",j==i));
-  render();renderQs();
+function renderLlocs(){const el=$("#llocs");if(!el)return;const l=people().filter(([,v])=>v.lloc);el.innerHTML=l.length?l.map(([id,v])=>`<div><b>${esc(nm(id))}:</b> ${esc(v.lloc)}</div>`).join(""):"Encara no hi ha propostes."}
+function renderDecCounts(){document.querySelectorAll('[data-a="dec"]').forEach(b=>{b.setAttribute("aria-pressed",me[b.dataset.k]===b.dataset.v);b.lastElementChild.textContent=by(b.dataset.k,b.dataset.v).length})}
+function renderTasks(){
+  $("#tasklist").innerHTML=T.map(t=>{const w=by("t",t.id),on=me.t.includes(t.id);
+    return `<div class="card${on?" sel":""}"><h3>${esc(t.n)}</h3><ul style="margin:0;padding-left:20px">${t.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="who"><b>${w.length} de ${IDEAL}</b>${w.length?": "+list(w):" · ningú encara"}${w.length>IDEAL?" · n'hi ha més de les previstes":""}</div>
+    <div class="btns"><button class="tg alt" data-a="t" data-id="${t.id}" aria-pressed="${on}" ${canWrite?"":"disabled"}>${on?"Hi sóc":"M'hi apunto"}</button></div></div>`}).join("");
 }
-$("tabs").innerHTML=SCENES.map((s,i)=>`<button role="tab" aria-selected="false">${i<3?"Escena "+(i+1):"Repte"}</button>`).join("");
-document.querySelectorAll("#tabs button").forEach((b,i)=>b.onclick=()=>pick(i));
-$("next").onclick=()=>{if(st<SCENES[sc].steps.length-1){st++;render()}};
-$("prev").onclick=()=>{if(st>0){st--;render()}};
-document.addEventListener("keydown",e=>{if($("app").hidden)return;if(e.key=="ArrowRight")$("next").click();if(e.key=="ArrowLeft")$("prev").click()});
-$("roles").innerHTML=ROLES.map(r=>`<div class="role" style="--c:${r[1]}"><h4>${r[0]}</h4>${r[2].map(l=>`<p>${l}</p>`).join("")}<p class="pap"><b>El teu paper:</b> ${r[3]}</p></div>`).join("");
-// Temporitzador de 25 minuts
-let left=1500,tm=null;
-const show=()=>{$("clock").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")};
-$("go").onclick=()=>{
-  if(tm){clearInterval(tm);tm=null;$("go").textContent="Reprèn";return}
-  $("go").textContent="Pausa";
-  tm=setInterval(()=>{left--;show();if(left<=0){clearInterval(tm);tm=null;$("go").textContent="Inicia";$("clock").textContent="00:00"}},1000);
-};
-$("rst").onclick=()=>{clearInterval(tm);tm=null;left=1500;show();$("go").textContent="Inicia"};
-$("start").onclick=()=>{$("intro").hidden=true;$("app").hidden=false;$("timer").hidden=false;window.scrollTo(0,0)};
-$("back").onclick=()=>{$("app").hidden=true;$("timer").hidden=true;$("intro").hidden=false;window.scrollTo(0,0)};
-pick(0);
+function renderResults(){
+  const ppl=people(),voted=ppl.filter(([,v])=>v.r.length).length;
+  $("#dots").innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<voted?"on":""}"></i>`).join("");
+  $("#progtxt").textContent=voted+" de "+N+" ja han votat";
+  const fixMin=R.filter(x=>x.fix).reduce((s,x)=>s+(x.t||0),0);const rows=R.filter(x=>!x.fix).map(r=>({r,v:by("r",r.id).length})).sort((a,b)=>b.v-a.v||a.r.num-b.r.num);
+  const inn=rows.filter(x=>x.v>=PASS),mins=fixMin+inn.reduce((s,x)=>s+(x.r.t||0),0);
+  $("#sum").innerHTML=voted?`Amb ${voted} de ${N} respostes, entren <strong>${inn.length}</strong> rituals, que amb els moments fixos sumen uns <strong>${mins} min</strong> de cerimònia (sense el dinar).`:"Encara no ha votat ningú. Quan voteu, aquí veureu quins rituals entren.";
+  $("#reslist").innerHTML=rows.map(x=>`<div class="row"><b>${x.r.num}. ${esc(x.r.n)}</b><div class="bar"><i class="${x.v>=PASS?"in":""}" style="width:${x.v/N*100}%"></i></div><span class="n">${x.v} / ${N}</span></div>`).join("")+`<p class="muted" style="margin:4px 0 0;font-size:14px">En groc, els que tenen 5 vots o més, la meitat del grup: de moment entrarien.</p>`;
+  $("#decres").innerHTML=D.map(d=>`<div class="card"><h3>${esc(d.n)}</h3>${d.o.map(o=>{const w=by(d.k,o[0]);return `<div class="row" style="grid-template-columns:minmax(0,1fr) 3em"><span>${esc(o[1])}${w.length?`<br><span class="who">${list(w)}</span>`:""}</span><span class="n">${w.length}</span></div>`}).join("")}</div>`).join("");
+}
+function renderGifts(){
+  $("#gq").innerHTML=GQ.map(d=>`<div class="card"><h3>${esc(d.n)}</h3><div class="opts">${d.o.map(o=>`<button class="tg opt" data-a="dec" data-k="${d.k}" data-v="${o[0]}" aria-pressed="${me[d.k]===o[0]}" ${canWrite?"":"disabled"}><span>${esc(o[1])}</span><span>${by(d.k,o[0]).length}</span></button>`).join("")}</div></div>`).join("");
+  $("#giftlist").innerHTML=GIFTS.map(g=>{const w=by("g",g.id),on=me.g.includes(g.id);return `<article class="card${on?" sel":""}"><h3>${esc(g.n)}</h3><p>${esc(g.d)}</p><div class="who">${w.length} ${w.length===1?"vot":"vots"}</div><div class="btns"><button class="tg" data-a="g" data-id="${g.id}" aria-pressed="${on}" ${canWrite?"":"disabled"}>M'agrada</button></div></article>`}).join("");
+  const si=by("regal","si").length,no=by("regal","no").length,q=GQ[1].o.map(o=>[o[1],by("quants",o[0]).length]).sort((a,b)=>b[1]-a[1]);
+  $("#giftsum").innerHTML=si+no?`<strong>${si}</strong> volen fer regals i <strong>${no}</strong> no.${q[0][1]?` La quantitat més votada és <strong>${esc(q[0][0])}</strong>.`:""}`:"Encara no hi ha respostes sobre els regals.";
+  const rows=GIFTS.map(g=>({g,v:by("g",g.id).length})).sort((a,b)=>b.v-a.v);
+  $("#giftres").innerHTML=rows.map(x=>`<div class="row"><b>${esc(x.g.n)}</b><div class="bar"><i style="width:${x.v/N*100}%"></i></div><span class="n">${x.v} / ${N}</span></div>`).join("");
+}
+function renderAll(){renderRituals();renderGifts();renderTasks();renderResults();renderDecCounts();renderLlocs()}
+let timer=null,saving=false,again=false;
+const configured=/^https:\/\/script\.google\.com\//.test(API_URL);
+async function load(){
+  if(!configured)return;
+  try{
+    const res=await fetch(API_URL+"?t="+Date.now());const d=await res.json();
+    if(Array.isArray(d.amigues)&&d.amigues.length)amigues=d.amigues.map(String);N=amigues.length||8;
+    const m=new Map();for(const v of (Array.isArray(d.vots)?d.vots:[]))if(v&&amigues.includes(String(v.nom)))m.set(String(v.nom),v.data||{});
+    all=m;fillNames();
+    if(!ready){ready=true;pick(remembered())}
+    if(!saving&&!timer)renderAll();
+  }catch(e){$("#progtxt").textContent="No s'han pogut carregar les respostes"}
+}
+function fillNames(){
+  const s=$("#qui"),cur=s.value;
+  if(s.options.length-1===amigues.length&&amigues.every((a,i)=>s.options[i+1].value===a))return;
+  s.innerHTML='<option value="">Tria el teu nom</option>'+amigues.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("");
+  s.value=amigues.includes(cur)?cur:"";
+}
+function remembered(){try{return localStorage.getItem("cercle-nom")||""}catch(e){return ""}}
+function pick(n){
+  if(!amigues.includes(n))n="";
+  uid=n||null;$("#qui").value=n;canWrite=!!uid&&configured;
+  try{n?localStorage.setItem("cercle-nom",n):localStorage.removeItem("cercle-nom")}catch(e){}
+  me=norm(uid&&all.has(uid)?all.get(uid):{});
+  setStatus(!configured?"Falta connectar la pàgina amb el full de Google":uid?"Hola, "+uid+". Ja pots votar.":"Tria el teu nom per votar");
+  renderDecs();renderAll();
+}
+function save(){
+  if(!canWrite||!uid)return;clearTimeout(timer);setStatus("Desant…");
+  timer=setTimeout(send,700);
+}
+async function send(){
+  timer=null;
+  if(saving){again=true;return}
+  saving=true;
+  try{
+    const res=await fetch(API_URL,{method:"POST",body:JSON.stringify({nom:uid,data:me})});
+    const d=await res.json();
+    if(d&&d.ok){all.set(uid,JSON.parse(JSON.stringify(me)));setStatus("Desat")}else setStatus("No s'ha pogut desar: torna a triar el teu nom");
+  }catch(e){setStatus("No s'ha pogut desar. Revisa la connexió.")}
+  saving=false;
+  if(again){again=false;send()}
+}
+const tog=(a,id)=>{const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1)};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a]");if(!b||b.disabled)return;
+  const a=b.dataset.a;
+  if(a==="r"){if(!me.r.includes(b.dataset.id)&&me.r.length>=MAX)return;tog(me.r,b.dataset.id)}
+  else if(a==="porto")tog(me.porto,b.dataset.id);
+  else if(a==="t")tog(me.t,b.dataset.id);
+  else if(a==="g")tog(me.g,b.dataset.id);
+  else if(a==="dec")me[b.dataset.k]=me[b.dataset.k]===b.dataset.v?"":b.dataset.v;
+  save();renderAll();
+});
+document.addEventListener("input",e=>{if(e.target.id==="lloc"){me.lloc=e.target.value.slice(0,120);save();renderLlocs()}});
+$("#qui").addEventListener("change",e=>pick(e.target.value));
+fillNames();renderRituals();renderGifts();renderDecs();renderTasks();renderResults();
+if(!configured){setStatus("Falta connectar la pàgina amb el full de Google");$("#progtxt").textContent="Pàgina encara sense connectar"}
+else{load();setInterval(()=>{if(document.visibilityState==="visible")load()},20000)}
+}
 </script>
 </body>
 </html>
